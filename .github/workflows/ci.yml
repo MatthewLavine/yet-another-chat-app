@@ -2,27 +2,34 @@ name: CI
 
 on:
   push:
+    branches:
+      - main
   pull_request:
 
 jobs:
-  install-and-check-server:
+  build-and-check:
+    name: Build App & Check Server
     runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
 
       - name: Install app dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Build Next.js app (includes TypeScript check)
+        run: npm run build
 
       - name: Install server dependencies
         working-directory: server
-        run: npm install
+        run: npm ci
 
       - name: Check server syntax
         working-directory: server
