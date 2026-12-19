@@ -7,7 +7,7 @@ import { randomUUID } from "crypto";
 import morgan from "morgan";
 import { type } from "os";
 
-const PORT = 4000;
+const PORT = Number(process.env.PORT) || 4000;
 
 const app = express();
 const server = createServer(app);

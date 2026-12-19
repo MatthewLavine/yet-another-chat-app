@@ -6,6 +6,9 @@ on:
       - main
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build-and-check:
     name: Build App & Check Server
@@ -37,3 +40,7 @@ jobs:
       - name: Check server syntax
         working-directory: server
         run: node --check index.js
+
+      - name: Run server smoke test
+        working-directory: server
+        run: npm test
