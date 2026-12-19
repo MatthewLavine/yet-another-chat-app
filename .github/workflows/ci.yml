@@ -24,6 +24,9 @@ jobs:
       - name: Install app dependencies
         run: npm ci
 
+      - name: Lint Next.js app
+        run: npm run lint
+
       - name: Build Next.js app (includes TypeScript check)
         run: npm run build
 
